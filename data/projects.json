@@ -16,7 +16,6 @@
         {
             "name": "Ectopass",
             "repo": "ectopass",
-            "homepage": "https://www.ectopass.com",
             "tagline": "Formal methods for microarchitectural security, on top of LLVM",
             "description": "An LLVM-based toolchain for reasoning about speculative execution and side-channel leakage in real programs, with a CLI, a web service and a VS Code extension around it.",
             "language": "C++",
@@ -24,7 +23,8 @@
                 "microarchitectural security",
                 "LLVM"
             ],
-            "visibility": "soon"
+            "visibility": "public",
+            "homepage": "https://www.ectopass.com"
         },
         {
             "name": "HolBA",
