@@ -3,10 +3,10 @@
     "news": [
         {
             "text": "Two papers from the group appear in 2026. \"Forward Symbolic Execution for Trustworthy Automation of Binary Code Verification\" was presented at VMCAI 2026, and \"Automated Side-Channel Analysis of Cryptographic Protocol Implementations\" will appear at ACM CCS 2026.",
-            "title": "Papers at VMCAI 2026 and CCS 2026",
             "image": "",
             "timestamp": "2026-08-04T09:00:00Z",
             "linkedin": "",
+            "title": "Papers at CCS 2026 and VMCAI 2026",
             "kind": "research"
         }
     ]
