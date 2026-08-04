@@ -1,0 +1,89 @@
+{
+    "_comment": "Tools and artefacts the group maintains. 'repo' is the name under github.com/KTH-SAFE (or a full URL for anything hosted elsewhere). 'visibility' controls what the public page shows: \"public\" (default) links the repository; \"soon\" shows the card with no repository link, for work announced before the code is out; \"hidden\" leaves it off the page entirely. Open index.html?preview=1 to see hidden entries. Run tools/check_repos.py to check these against GitHub.",
+    "projects": [
+        {
+            "name": "CryptoBAP",
+            "repo": "CryptoBAP",
+            "tagline": "Verifying cryptographic protocol implementations at the binary level",
+            "description": "Lifts protocol binaries to an intermediate representation, symbolically executes them under explicit leakage contracts, and translates the resulting traces into Sapic+ for analysis with Tamarin, ProVerif and DeepSec.",
+            "language": "Standard ML",
+            "tags": [
+                "protocol verification",
+                "binary analysis"
+            ],
+            "visibility": "public"
+        },
+        {
+            "name": "Ectopass",
+            "repo": "ectopass",
+            "homepage": "https://www.ectopass.com",
+            "tagline": "Formal methods for microarchitectural security, on top of LLVM",
+            "description": "An LLVM-based toolchain for reasoning about speculative execution and side-channel leakage in real programs, with a CLI, a web service and a VS Code extension around it.",
+            "language": "C++",
+            "tags": [
+                "microarchitectural security",
+                "LLVM"
+            ],
+            "visibility": "soon"
+        },
+        {
+            "name": "HolBA",
+            "repo": "HolBA",
+            "tagline": "Binary analysis in HOL4",
+            "description": "A binary analysis library for the HOL4 theorem prover, built around the BIR intermediate language — the foundation for machine-checked proofs about real machine code.",
+            "language": "Standard ML",
+            "tags": [
+                "theorem proving",
+                "binary analysis"
+            ],
+            "visibility": "public"
+        },
+        {
+            "name": "llvm-opt-verif",
+            "repo": "llvm-opt-verif",
+            "tagline": "Checking whether compiler optimizations preserve security",
+            "description": "Verification of LLVM optimization passes, aimed at the gap between constant-time source code and the binary a compiler actually emits.",
+            "language": "LLVM",
+            "tags": [
+                "secure compilation",
+                "LLVM"
+            ],
+            "visibility": "hidden"
+        },
+        {
+            "name": "clou-typesystem",
+            "repo": "clou-typesystem",
+            "tagline": "A value-sensitive type system for axiomatic leakage models",
+            "description": "Built on Clou: an LLVM-18 port with a containment engine, register elimination and a soundness suite for leakage contracts.",
+            "language": "C++",
+            "tags": [
+                "type systems",
+                "leakage models"
+            ],
+            "visibility": "hidden"
+        },
+        {
+            "name": "Plumber",
+            "repo": "Plumber",
+            "tagline": "Microarchitectural leakage templates",
+            "description": "Code for the CCS 2022 paper on leakage templates and their application to cache-based side channels.",
+            "language": "C",
+            "tags": [
+                "side channels",
+                "artefact"
+            ],
+            "visibility": "public"
+        },
+        {
+            "name": "pklee",
+            "repo": "pklee",
+            "tagline": "Priority-based search for KLEE",
+            "description": "A priority-based searcher for the KLEE symbolic execution engine.",
+            "language": "C++",
+            "tags": [
+                "symbolic execution"
+            ],
+            "visibility": "public"
+        }
+    ]
+}

@@ -1,0 +1,77 @@
+% Publications of the SAFE group.
+%
+% This file belongs to the group site and is independent of any personal
+% bibliography. It is seeded with the papers behind the tools in the KTH-SAFE
+% organisation; add, remove and reorder entries as the group sees fit.
+%
+% Recognised extra fields per entry: Abstract, Artifact, Award, Miscellaneous.
+
+@InProceedings{10.1007/978-3-032-15700-3_8,
+	author                   = {Andreas Lindner and Karl Palmskog and Scott Constable and Mads Dam and Roberto Guanciale and Hamed Nemati},
+	editor                   = {Yu-Fang Chen and Thomas Jensen and Ond{\v{r}}ej Leng{\'a}l},
+	title                    = {Forward Symbolic Execution for Trustworthy Automation of Binary Code Verification},
+	booktitle                = {Verification, Model Checking, and Abstract Interpretation},
+	year                     = {2026},
+	publisher                = {Springer Nature Switzerland},
+	address                  = {Cham},
+	pages                    = {147--172},
+	series                   = {Lecture Notes in Computer Science},
+	volume                   = {16417},
+	doi                      = {10.1007/978-3-032-15700-3_8},
+	url                      = {https://doi.org/10.1007/978-3-032-15700-3_8},
+	isbn                     = {978-3-032-15700-3},
+	Abstract                 = {Control flow in unstructured programs can be complex and dynamic, which makes static analysis difficult. Yet, automated reasoning about unstructured control flow is important when certifying properties of binary (machine) code in trustworthy systems, e.g., cryptographic routines. We present a theory of forward symbolic execution for unstructured programs suitable for use in theorem provers that enables automated verification of both functional and non-functional program properties. The theory's foundation is a set of inference rules where each member corresponds to an operation in a symbolic execution engine. The rules are designed to give control over the tradeoff between the preservation of precision and introduction of overapproximation. We instantiate our theory for BIR, a previously proposed intermediate language for binary analysis. We demonstrate how symbolic executors can be constructed for BIR with common optimizations such as pruning of infeasible symbolic states. We implemented our theory in the HOL4 theorem prover using the HolBA binary analysis library, obtaining machine-checked proofs of soundness of symbolic execution for BIR. We practically evaluated two applications of our theory: verification of functional properties of {RISC-V} binaries and verification of execution time bounds of programs running on the {ARM} {Cortex-M0} processor. The evaluation shows that such verification can be automated with moderate overhead on medium-sized programs.}
+}
+
+@InProceedings{nasrabadi2026automatedsidechannelanalysiscryptographic,
+	Title                    = {Automated Side-Channel Analysis of Cryptographic Protocol Implementations},
+	Author                   = {Faezeh Nasrabadi and Robert K{\"u}nnemann and Hamed Nemati},
+	booktitle                = {Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security(CCS)},
+	year                     = {2026},
+	Url                      = {paper/cryptobap_sideChannelAnalysis_ccs.pdf},
+	Abstract                 = {Formal verification of cryptographic protocols typically relies on symbolic models that abstract away compiled code and microarchitectural side channels, leaving a gap between verified specifications and deployed executables. We present a toolchain that extracts protocol-relevant models from real binaries and analyzes them under explicit leakage contracts for constant-time and Spectre-PHT-style speculative observations. Starting from a selected binary region, we lift machine code to an intermediate representation, instrument it with leakage contracts, symbolically execute it to obtain event/observation traces, and translate these traces into Sapic+ for analysis with Tamarin, ProVerif, and DeepSec. As case studies, we extract models of WhatsApp Desktop's session-management and double-ratchet components from its binary and analyze forward secrecy and post-compromise security under a state-cloning compromise. For side-channel analysis, we study the Basic Access Control (BAC) protocol used in e-passports and WhatsApp's session establishment. Under our observation models, we identify an instruction-cache side channel in WhatsApp Desktop enabling social-graph inference, and we reproduce known unlinkability issues in BAC under microarchitectural observations.}
+}
+
+@InProceedings{DBLP:conf/csfw/NasrabadiKN25,
+	author                   = {Faezeh Nasrabadi and Robert K{\"u}nnemann and Hamed Nemati},
+	title                    = {Symbolic Parallel Composition for Multi-language Protocol Verification},
+	booktitle                = {38th {IEEE} Computer Security Foundations Symposium ({CSF} 2025), Santa Cruz, CA, USA, June 16--20, 2025},
+	pages                    = {378--393},
+	publisher                = {IEEE},
+	year                     = {2025},
+	url                      = {https://doi.org/10.1109/CSF64896.2025.00030},
+	doi                      = {10.1109/CSF64896.2025.00030},
+	Abstract                 = {The implementation of security protocols often combines different languages. This practice, however, poses a challenge to traditional verification techniques, which typically assume a single-language environment and, therefore, are insufficient to handle challenges presented by the interplay of different languages. To address this issue, we establish principles for combining multiple programming languages operating on different atomic types using a symbolic execution semantics. This facilitates the (parallel) composition of labeled transition systems, improving the analysis of complex systems by streamlining communication between diverse programming languages. By treating the Dolev-Yao (DY) model as a symbolic abstraction, our approach eliminates the need for translation between different base types, such as bitstrings and DY terms. Our technique provides a foundation for securing interactions in multi-language environments, enhancing program verification and system analysis in complex, interconnected systems.}
+}
+
+@misc{palmskog2025trustworthyverificationriscvbinaries,
+	Title                    = {Trustworthy Verification of {RISC-V} Binaries Using Symbolic Execution in {HolBA}},
+	Author                   = {Karl Palmskog and Andreas Lindner and Scott Constable and Roberto Guanciale and Hamed Nemati},
+	Year                     = {2025},
+	eprint                   = {2503.14135},
+	Url                      = {https://arxiv.org/abs/2503.14135},
+	archivePrefix            = {arXiv},
+	primaryClass             = {cs.LO},
+	Abstract                 = {Many types of formal verification establish properties about abstract high-level program representations, leaving a large gap to programs at runtime. Although gaps can sometimes be narrowed by techniques such as refinement, a verified program's trusted computing base may still include compilers and inlined assembly. In contrast, verification of binaries following an Instruction Set Architecture (ISA) such as RISC-V can ensure that machine code behaves as expected on real hardware. While binary analysis is useful and sometimes even necessary for ensuring trustworthiness of software systems, existing tools do not have a formal foundation or lack automation for verification. We present a workflow and toolchain based on the HOL4 theorem prover and the HolBA binary analysis library for trustworthy formal verification of RISC-V binaries. The toolchain automates proofs of binary contracts by forward symbolic execution of programs in HolBA's intermediate language, BIR. We validated our toolchain by verifying correctness of RISC-V binaries with (1) an implementation of the ChaCha20 stream cipher and (2) hand-written assembly for context switching in an operating system kernel.}
+}
+
+@InProceedings{cryptobap:ccs23,
+	author                   = {Faezeh Nasrabadi and Robert K{\"u}nnemann and Hamed Nemati},
+	title                    = {CryptoBap: A Binary Analysis Platform for Cryptographic Protocols},
+	booktitle                = {Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security(CCS)},
+	year                     = {2023},
+	url                      = {paper/ccs2023b-paper320.pdf},
+	Abstract                 = {We introduce CryptoBap, a platform to verify weak secrecy and authentication for the (ARMv8 and RISC-V) machine code of cryptographic protocols. We achieve this by first transpiling the binary of protocols into an intermediate representation and then performing a crypto-aware symbolic execution to automatically extract a model of the protocol that represents all its execution paths. Our symbolic execution resolves indirect jumps and supports bounded loops using the loop-summarization technique, which we fully automate. The extracted model is then translated into models amenable to automated verification via ProVerif and CryptoVerif using a third-party toolchain. We prove the soundness of the proposed approach and used CryptoBap to verify multiple case studies ranging from toy examples to real-world protocols, TinySSH, an implementation of SSH, and WireGaurd, a modern VPN protocol.}
+}
+
+@InProceedings{nemati:microleakagetemplate,
+	Author                   = {Hamed Nemati and Ahmad Ibrahim and Till Sch{\"u}ter and Nils Ole Tippenhauer and Christian Rossow},
+	Title                    = {Microarchitectural Leakage Templates and Their Application to Cache Based Side Channels},
+	Booktitle                = {Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security(CCS)},
+	Year                     = {2022},
+	doi                      = {10.1145/3548606.3560613},
+	url                      = {paper/ccs22-leakagetemplates.pdf},
+	Artifact                 = {https://github.com/scy-phy/plumber},
+	Abstract                 = {The complexity of modern processor architectures has given rise to sophisticated interactions among their components. Such interactions may result in potential attack vectors in terms of side channels, possibly available to userland exploits to leak secret data. Exploitation and countering of such side channels requires a detailed understanding of the target component. However, such detailed information is commonly unpublished for many CPUs. In this paper, we introduce the concept of Leakage Templates to abstractly describe specific side channels and identify their occurrences in binary applications. We design and implement Plumber, a framework to derive the generic Leakage Templates from individual code sequences that are known to cause leakage (e.g., found by prior work). Plumber uses a combination of instruction fuzzing, instructions’ operand mutation and statistical analysis to explore undocumented behavior of microarchitectural optimizations and derive sufficient conditions on vulnerable code inputs that if hold can trigger a distinguishing behavior. Using Plumber we dentified novel leakage primitives based on Leakage Templates (for ARM Cortex-A53 and -A72 cores), in articular related to previction (a new premature cache eviction), and prefetching behavior. We show the utility of Leakage Templates by re-identifying a prefetcher-based vulnerability in OpenSSL 1.1.0g first reported by Shin et al.},
+	Miscellaneous            = {<a class="fas fa-video" aria-hidden="true" href='https://dl.cispa.de/s/FrBRm8DwJHjix4e' style='color:#e4077d'> Video recording </a>}
+}

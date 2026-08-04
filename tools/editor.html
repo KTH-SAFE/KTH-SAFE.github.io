@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Editor — SAFE</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../img/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style/main.css">
+  <link rel="stylesheet" href="../style/group.css">
+  <style>
+    .ed-section { margin-top: 2.75rem; scroll-margin-top: 4.25rem; }
+    .ed-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.5rem; align-items: start;
+    }
+    @media (max-width: 62rem) { .ed-grid { grid-template-columns: 1fr; } }
+
+    /* The public page already lists every paper, so the editor only needs a
+       picker: choose an entry to load it into the form below. */
+    .select-row { display: flex; gap: .5rem; align-items: stretch; }
+    .select-row select { flex: 1; min-width: 0; }
+    .select-row .btn { white-space: nowrap; }
+
+    .field { margin-bottom: .8rem; }
+    .field label { display: block; font-size: .8rem; font-weight: 600; color: var(--text-muted); margin-bottom: .25rem; }
+    .field .hint { font-weight: 400; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .75rem; }
+    @media (max-width: 40rem) { .field-row { grid-template-columns: 1fr; } }
+    input[type="text"], input[type="url"], input[type="password"], input[type="email"],
+    select, textarea {
+      width: 100%; padding: .45rem .6rem; font: inherit; font-size: .88rem;
+      color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 8px;
+    }
+    textarea { resize: vertical; line-height: 1.55; }
+    textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+    .check { display: flex; align-items: center; gap: .45rem; font-size: .85rem; color: var(--text-muted); margin-bottom: .5rem; }
+    .check input { width: auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .45rem .9rem; border-radius: 8px; border: 1px solid var(--accent);
+      background: var(--accent); color: #fff; font: inherit; font-size: .86rem;
+      font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn.secondary { background: transparent; color: var(--accent); }
+    .btn.secondary:hover { background: var(--accent-soft); }
+    .btn.danger { border-color: #b3261e; color: #b3261e; background: transparent; }
+    .btn.danger:hover { background: #fdecec; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+
+    .status { margin-top: .8rem; font-size: .86rem; padding: .55rem .75rem; border-radius: 8px; }
+    .status.ok   { background: var(--hire-soft); color: var(--hire); }
+    .status.warn { background: var(--award-soft); color: var(--award); }
+    .status.err  { background: #fdecec; color: #a12020; }
+    .status.busy { background: var(--accent-soft); color: var(--accent); }
+    .status:empty { display: none; }
+    .status a { color: inherit; text-decoration: underline; }
+    @media (prefers-color-scheme: dark) {
+      .status.err { background: #3a1a1a; color: #f0a0a0; }
+      .btn.danger:hover { background: #3a1a1a; }
+    }
+
+    .gh-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: .9rem 1.2rem;
+    }
+    .gh-panel summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
+    .gh-panel[open] summary { margin-bottom: .9rem; }
+    .gh-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    @media (max-width: 47rem) { .gh-body { grid-template-columns: 1fr; } }
+    .gh-body .full { grid-column: 1 / -1; }
+    .dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--border); }
+    .dot.on { background: var(--hire); }
+    .dot.dry { background: var(--award); }
+
+    /* editable list */
+    .rows { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
+    .row {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .5rem .7rem; border-bottom: 1px solid var(--border); font-size: .88rem;
+    }
+    .row:last-child { border-bottom: 0; }
+    .row.editing { background: var(--accent-soft); }
+    .row .grab { color: var(--text-muted); font-size: .78rem; width: 1.4rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .row .label { flex: 1; min-width: 0; }
+    .row .label b { font-weight: 600; }
+    .row .label span { color: var(--text-muted); display: block; font-size: .8rem; }
+    .row .role-badge {
+      font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+      padding: .05rem .45rem; color: var(--text-muted); white-space: nowrap;
+    }
+    .row .acts { display: flex; gap: .25rem; }
+    .icon-act {
+      border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+      border-radius: 6px; width: 1.7rem; height: 1.7rem; cursor: pointer;
+      font: inherit; font-size: .78rem; line-height: 1;
+    }
+    .icon-act:hover { color: var(--accent); border-color: var(--accent); }
+    .icon-act.del:hover { color: #b3261e; border-color: #b3261e; }
+
+    .dirty-note {
+      font-size: .82rem; color: var(--award); background: var(--award-soft);
+      border-radius: 6px; padding: .35rem .7rem; display: inline-block; margin-top: .6rem;
+    }
+    .preview-label {
+      font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+      color: var(--text-muted); margin: 0 0 .5rem;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em;
+           background: var(--accent-soft); padding: .1rem .3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../index.html">
+      <span class="logo-plate brand-mark"><img src="../img/logo.png" alt=""></span>SAFE</a>
+    <nav class="site-nav">
+      <a href="../index.html#people">Site</a>
+      <a href="#people-section" class="active">People</a>
+      <a href="#news-section">News</a>
+      <a href="#projects-section">Projects</a>
+      <a href="#pubs-section">Publications</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Site Editor</h1>
+  <p style="color: var(--text-muted); margin-top: -.25rem;">
+    Edit the group's people, projects and publications, then publish straight to GitHub.
+  </p>
+
+  <!-- ===================== PUBLISHING TARGET ===================== -->
+  <details class="gh-panel" id="gh-panel" open>
+    <summary><span class="dot" id="gh-dot"></span> Publishing target — <span id="gh-summary">not connected</span></summary>
+    <div class="gh-body">
+      <div class="field">
+        <label for="gh-repo">Repository</label>
+        <input type="text" id="gh-repo" value="KTH-SAFE/KTH-SAFE.github.io" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="gh-branch">Branch <span class="hint">— use a scratch branch to test safely</span></label>
+        <input type="text" id="gh-branch" value="main" spellcheck="false">
+      </div>
+      <div class="field full">
+        <label for="gh-token">GitHub token
+          <span class="hint">— fine-grained, this repository only, <b>Contents: Read and write</b></span></label>
+        <input type="password" id="gh-token" placeholder="github_pat_… (stays in this browser)" spellcheck="false" autocomplete="off">
+      </div>
+      <div class="full">
+        <label class="check"><input type="checkbox" id="gh-remember"> Remember the token on this device</label>
+        <label class="check"><input type="checkbox" id="gh-dry" checked> <b>Dry run</b> — do everything except the actual commit</label>
+      </div>
+      <div class="full btn-row" style="margin-top:.3rem;">
+        <button class="btn" id="gh-connect">Connect</button>
+        <button class="btn secondary" id="gh-forget">Forget token</button>
+      </div>
+      <div class="status full" id="gh-status"></div>
+    </div>
+  </details>
+
+  <!-- ================================ PEOPLE ================================ -->
+  <section class="ed-section" id="people-section">
+    <div class="section-head"><h2>People</h2></div>
+    <div class="ed-grid">
+      <div>
+        <p class="preview-label">Current list — drag order with the arrows</p>
+        <div class="rows" id="people-rows"></div>
+        <div class="btn-row">
+          <button class="btn secondary" id="person-new">+ Add person</button>
+          <button class="btn" id="people-publish" disabled>Publish people</button>
+          <button class="btn secondary" id="people-save" disabled>Save to file</button>
+        </div>
+        <div id="people-dirty"></div>
+        <div class="status" id="people-status"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="person-form-title">Add person</h3>
+        <div class="field">
+          <label for="p-name">Name</label>
+          <input type="text" id="p-name">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-role">Group</label>
+            <select id="p-role">
+              <option value="pi">Group leader (PI)</option>
+              <option value="postdoc">Postdoc</option>
+              <option value="phd">PhD student</option>
+              <option value="cosupervised">Co-supervised PhD student</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p-title">Title <span class="hint">— shown under the name</span></label>
+            <input type="text" id="p-title" placeholder="PhD Student">
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-topic">Topic <span class="hint">— one short line</span></label>
+          <input type="text" id="p-topic">
+        </div>
+        <div class="field">
+          <label for="p-photo">Photo <span class="hint">— e.g. img/name.jpg; empty shows initials</span></label>
+          <input type="text" id="p-photo">
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="p-web">Homepage</label><input type="url" id="p-web"></div>
+          <div class="field"><label for="p-scholar">Scholar</label><input type="url" id="p-scholar"></div>
+          <div class="field"><label for="p-github">GitHub</label><input type="url" id="p-github"></div>
+          <div class="field"><label for="p-linkedin">LinkedIn</label><input type="url" id="p-linkedin"></div>
+          <div class="field"><label for="p-orcid">ORCID</label><input type="url" id="p-orcid"></div>
+        </div>
+        <div class="field"><label for="p-email">Email</label><input type="email" id="p-email"></div>
+        <label class="check"><input type="checkbox" id="p-alumni"> Alumni — move to the list at the bottom</label>
+
+        <p class="preview-label" style="margin-top:1rem;">Live preview</p>
+        <div id="person-preview"></div>
+
+        <div class="btn-row">
+          <button class="btn" id="person-apply">Add to list</button>
+          <button class="btn secondary" id="person-cancel">Clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ NEWS ================================ -->
+  <section class="ed-section" id="news-section">
+    <div class="section-head"><h2>News</h2></div>
+    <div class="ed-grid">
+      <div class="card">
+        <h3 id="post-form-title">Add news post</h3>
+        <div class="field">
+          <label for="post-select">Pick an existing post to edit <span id="post-count"></span></label>
+          <div class="select-row">
+            <select id="post-select"></select>
+            <button class="btn danger" id="post-delete" disabled>Delete</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="n-text">Text <span class="hint">— paste full URLs; they become short readable links</span></label>
+          <textarea id="n-text" rows="7" placeholder="Our paper ... was accepted at ...&#10;&#10;https://arxiv.org/abs/..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="n-kind">Category</label>
+            <select id="n-kind">
+              <option value="">Guess from the text</option>
+              <option value="research">Research</option>
+              <option value="hiring">Hiring</option>
+              <option value="award">Award</option>
+              <option value="talk">Talk</option>
+              <option value="update">Update</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="n-date">Date &amp; time</label>
+            <input type="datetime-local" id="n-date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="n-title">Headline <span class="hint">— optional</span></label>
+          <input type="text" id="n-title">
+        </div>
+        <div class="field">
+          <label for="n-image">Image URL <span class="hint">— optional thumbnail</span></label>
+          <input type="url" id="n-image">
+        </div>
+        <div class="field">
+          <label for="n-linkedin">LinkedIn post URL <span class="hint">— optional</span></label>
+          <input type="url" id="n-linkedin">
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="post-apply">Add to list</button>
+          <button class="btn secondary" id="post-cancel">Clear</button>
+        </div>
+        <div class="status" id="posts-status"></div>
+      </div>
+
+      <div>
+        <p class="preview-label">Live preview — exactly as the site renders it</p>
+        <div id="news-preview-box"><p class="no-results">Start typing to preview the post.</p></div>
+        <div class="btn-row">
+          <button class="btn" id="posts-publish" disabled>Publish news</button>
+          <button class="btn secondary" id="posts-save" disabled>Save to file</button>
+        </div>
+        <div id="posts-dirty"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PROJECTS ============================== -->
+  <section class="ed-section" id="projects-section">
+    <div class="section-head"><h2>Projects</h2></div>
+    <div class="ed-grid">
+      <div>
+        <p class="preview-label">Current list</p>
+        <div class="rows" id="projects-rows"></div>
+        <div class="btn-row">
+          <button class="btn secondary" id="project-new">+ Add project</button>
+          <button class="btn" id="projects-publish" disabled>Publish projects</button>
+          <button class="btn secondary" id="projects-save" disabled>Save to file</button>
+        </div>
+        <div id="projects-dirty"></div>
+        <div class="status" id="projects-status"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="project-form-title">Add project</h3>
+        <div class="field-row">
+          <div class="field"><label for="j-name">Name</label><input type="text" id="j-name"></div>
+          <div class="field">
+            <label for="j-language">Language</label><input type="text" id="j-language" placeholder="C++">
+          </div>
+        </div>
+        <div class="field">
+          <label for="j-repo">Repository <span class="hint">— name under KTH-SAFE, or a full URL</span></label>
+          <input type="text" id="j-repo" placeholder="CryptoBAP">
+        </div>
+        <div class="field">
+          <label for="j-homepage">Website <span class="hint">— optional</span></label>
+          <input type="url" id="j-homepage">
+        </div>
+        <div class="field">
+          <label for="j-tagline">Tagline <span class="hint">— one line, shown in accent</span></label>
+          <input type="text" id="j-tagline">
+        </div>
+        <div class="field">
+          <label for="j-description">Description</label>
+          <textarea id="j-description" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="j-tags">Tags <span class="hint">— comma separated</span></label>
+          <input type="text" id="j-tags" placeholder="binary analysis, LLVM">
+        </div>
+        <div class="field">
+          <label for="j-visibility">On the public page</label>
+          <select id="j-visibility">
+            <option value="public">Public — show it, linked to the repository</option>
+            <option value="soon">Coming soon — show it, but do not link the repository</option>
+            <option value="hidden">Hidden — leave it off the page entirely</option>
+          </select>
+        </div>
+
+        <p class="preview-label" style="margin-top:1rem;">Live preview</p>
+        <div id="project-preview"></div>
+
+        <div class="btn-row">
+          <button class="btn" id="project-apply">Add to list</button>
+          <button class="btn secondary" id="project-cancel">Clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PUBLICATIONS ============================ -->
+  <section class="ed-section" id="pubs-section">
+    <div class="section-head"><h2>Publications</h2></div>
+    <div class="ed-grid">
+      <div class="card">
+        <h3 id="bib-form-title">Add publication</h3>
+        <div class="field">
+          <label for="bib-select">Pick an existing paper to edit <span id="bib-count"></span></label>
+          <div class="select-row">
+            <select id="bib-select"></select>
+            <button class="btn danger" id="bib-delete" disabled>Delete</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bib-input">BibTeX entry
+            <span class="hint">— copy it straight from DBLP, ACM or IEEE</span></label>
+          <textarea id="bib-input" class="mono" rows="11" spellcheck="false"
+placeholder="@InProceedings{mykey,
+  author    = {...},
+  title     = {...},
+  booktitle = {...},
+  year      = {2026}
+}"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="x-url">PDF or link</label><input type="text" id="x-url" placeholder="paper/name.pdf">
+          </div>
+          <div class="field">
+            <label for="x-artifact">Artifact URL</label><input type="url" id="x-artifact">
+          </div>
+        </div>
+        <div class="field"><label for="x-award">Award</label><input type="text" id="x-award"></div>
+        <div class="field"><label for="x-abstract">Abstract</label><textarea id="x-abstract" rows="3"></textarea></div>
+        <div class="btn-row">
+          <button class="btn" id="bib-apply">Add to list</button>
+          <button class="btn secondary" id="bib-cancel">Clear</button>
+        </div>
+        <div class="status" id="bib-status"></div>
+      </div>
+
+      <div>
+        <p class="preview-label">Live preview</p>
+        <div id="pub-preview"><p class="no-results">Paste a BibTeX entry to preview it.</p></div>
+        <p class="preview-label" style="margin-top:1.25rem;">Entry to be written</p>
+        <div class="card" style="padding:.85rem;">
+          <pre id="bib-output" class="mono" style="margin:0; white-space:pre-wrap; word-break:break-word; font-size:.76rem; color:var(--text-muted);">—</pre>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="bib-publish" disabled>Publish publications</button>
+          <button class="btn secondary" id="bib-save" disabled>Save to file</button>
+          <button class="btn secondary" id="bib-copy" disabled>Copy entry</button>
+        </div>
+        <div id="bib-dirty"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">SAFE editing tool · commits to GitHub with your own token · not linked from the public site</div>
+</footer>
+
+<script src="../js/bibtex.js"></script>
+<script src="../js/publications.js"></script>
+<script src="../js/group.js"></script>
+<script src="../js/news.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var PATHS = { people: "data/people.json", projects: "data/projects.json",
+                news: "data/news.json", bib: "biblio.bib" };
+  var STORE_KEY = "safe-editor-gh";
+
+  var gh = { repo: "", branch: "", token: "", connected: false, dry: true };
+  var files = { people: null, projects: null, bib: null };   // {text, sha}
+  var state = { people: null, projects: null, news: null, bibText: null };  // edited in memory
+  var dirty = { people: false, projects: false, news: false, bib: false };
+  var editing = { people: null, projects: null, news: null, bib: null };  // index being edited, or null
+  var connected = false;   // true once loaded from GitHub; local preload is view/stage only
+
+  function $(id) { return document.getElementById(id); }
+  function setStatus(el, msg, cls) { el.innerHTML = msg || ""; el.className = "status" + (cls ? " " + cls : ""); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  /* ---------- base64 that survives non-ASCII ---------- */
+  function b64encode(str) {
+    var b = new TextEncoder().encode(str), s = "";
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function b64decode(x) {
+    var bin = atob(String(x).replace(/\s/g, "")), b = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(b);
+  }
+
+  /* ---------------------------- GitHub API ---------------------------- */
+  function api(path, opts) {
+    opts = opts || {};
+    return fetch("https://api.github.com" + path, {
+      method: opts.method || "GET",
+      headers: {
+        "Authorization": "Bearer " + gh.token,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json"
+      },
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) {
+          var m = d.message || ("HTTP " + r.status);
+          if (r.status === 401) m = "the token was rejected (401) — check it was copied in full and has not expired";
+          if (r.status === 403) m = "forbidden (403) — the token likely lacks “Contents: Read and write” on this repository";
+          if (r.status === 404) m = "not found (404) — check the repository name and branch, and that the repository exists";
+          var e = new Error(m); e.status = r.status; throw e;
+        }
+        return d;
+      });
+    });
+  }
+
+  function getFile(path) {
+    return api("/repos/" + gh.repo + "/contents/" + path + "?ref=" + encodeURIComponent(gh.branch))
+      .then(function (d) { return { text: b64decode(d.content), sha: d.sha }; });
+  }
+  function putFile(path, text, sha, message) {
+    return api("/repos/" + gh.repo + "/contents/" + path, {
+      method: "PUT",
+      body: { message: message, content: b64encode(text), sha: sha, branch: gh.branch }
+    });
+  }
+
+  /* Write, retrying once if the file changed underneath us. */
+  function commitFile(key, rebuild, message) {
+    var path = PATHS[key];
+    var next = rebuild(files[key].text);
+    if (gh.dry) return Promise.resolve({ dry: true, bytes: new TextEncoder().encode(next).length });
+    return putFile(path, next, files[key].sha, message)
+      .catch(function (err) {
+        if (err.status !== 409) throw err;
+        return getFile(path).then(function (fresh) {
+          files[key] = fresh;
+          return putFile(path, rebuild(fresh.text), fresh.sha, message);
+        });
+      })
+      .then(function (res) {
+        files[key] = { text: next, sha: res.content.sha };
+        return { dry: false, commit: res.commit };
+      });
+  }
+
+  function commitLink(res, what) {
+    if (res.dry) return "Dry run — nothing was committed. " + what + " would be " +
+      res.bytes.toLocaleString() + " bytes. Untick “Dry run” to publish for real.";
+    var url = res.commit && res.commit.html_url;
+    return "Committed to <b>" + esc(gh.branch) + "</b>" +
+      (url ? ' — <a href="' + url + '" target="_blank" rel="noopener">view the commit</a>' : "") +
+      ". GitHub Pages rebuilds in about a minute.";
+  }
+
+  /* ---------------------------- connecting ---------------------------- */
+  function saveToken(tok) {
+    try {
+      var payload = JSON.stringify({ repo: gh.repo, branch: gh.branch, token: tok });
+      if ($("gh-remember").checked) localStorage.setItem(STORE_KEY, payload);
+      else { localStorage.removeItem(STORE_KEY); sessionStorage.setItem(STORE_KEY, payload); }
+    } catch (e) {}
+  }
+  function loadToken() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY) || sessionStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      $("gh-repo").value = d.repo || $("gh-repo").value;
+      $("gh-branch").value = d.branch || $("gh-branch").value;
+      $("gh-token").value = d.token || "";
+      $("gh-remember").checked = !!localStorage.getItem(STORE_KEY);
+    } catch (e) {}
+  }
+
+  function refreshTarget() {
+    $("gh-dot").className = "dot " + (gh.connected ? (gh.dry ? "dry" : "on") : "");
+    $("gh-summary").textContent = gh.connected
+      ? gh.repo + " @ " + gh.branch + (gh.dry ? " · dry run" : "")
+      : "not connected";
+    var label = gh.dry ? " (dry run)" : "";
+    $("people-publish").textContent = "Publish people" + label;
+    $("projects-publish").textContent = "Publish projects" + label;
+    $("bib-publish").textContent = "Publish publications" + label;
+    $("posts-publish").textContent = "Publish news" + label;
+    refreshButtons();
+  }
+
+  function refreshButtons() {
+    $("people-publish").disabled = !gh.connected || !dirty.people;
+    $("projects-publish").disabled = !gh.connected || !dirty.projects;
+    $("bib-publish").disabled = !gh.connected || !dirty.bib;
+    $("posts-publish").disabled = !gh.connected || !dirty.news;
+    $("posts-save").disabled = !dirty.news;
+    $("posts-dirty").innerHTML = dirty.news
+      ? '<span class="dirty-note">Unpublished changes to the news list</span>' : "";
+    $("people-save").disabled = !dirty.people;
+    $("projects-save").disabled = !dirty.projects;
+    $("bib-save").disabled = !dirty.bib;
+    $("people-dirty").innerHTML = dirty.people
+      ? '<span class="dirty-note">Unpublished changes to the people list</span>' : "";
+    $("projects-dirty").innerHTML = dirty.projects
+      ? '<span class="dirty-note">Unpublished changes to the project list</span>' : "";
+    $("bib-dirty").innerHTML = dirty.bib
+      ? '<span class="dirty-note">Unpublished changes to the publication list</span>' : "";
+  }
+
+  $("gh-dry").addEventListener("change", function () { gh.dry = $("gh-dry").checked; refreshTarget(); });
+
+  $("gh-connect").addEventListener("click", function () {
+    gh.repo = $("gh-repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "");
+    gh.branch = $("gh-branch").value.trim() || "main";
+    gh.token = $("gh-token").value.trim();
+    gh.dry = $("gh-dry").checked;
+    if (!gh.token) { setStatus($("gh-status"), "Paste a token first.", "err"); return; }
+    if (!/^[\w.-]+\/[\w.-]+$/.test(gh.repo)) {
+      setStatus($("gh-status"), "Repository should look like <code>owner/name</code>.", "err"); return;
+    }
+    if ((dirty.people || dirty.projects || dirty.bib) &&
+        !confirm("Connecting reloads everything from GitHub and discards the changes you have staged here. Continue?")) return;
+    setStatus($("gh-status"), "Connecting…", "busy");
+    Promise.all([getFile(PATHS.people), getFile(PATHS.projects),
+                 getFile(PATHS.news), getFile(PATHS.bib)])
+      .then(function (res) {
+        files.people = res[0]; files.projects = res[1];
+        files.news = res[2]; files.bib = res[3];
+        state.people = JSON.parse(files.people.text);
+        state.projects = JSON.parse(files.projects.text);
+        state.news = JSON.parse(files.news.text);
+        state.bibText = files.bib.text;
+        dirty.people = dirty.projects = dirty.news = dirty.bib = false;
+        gh.connected = connected = true;
+        saveToken(gh.token);
+        renderRows("people"); renderRows("projects"); renderBibRows(); renderPostOptions();
+        setStatus($("gh-status"),
+          "Connected to <b>" + esc(gh.repo) + "</b> on <b>" + esc(gh.branch) + "</b> — " +
+          state.people.people.length + " people, " + state.projects.projects.length + " projects, " +
+          state.news.news.length + " news posts, " +
+          (files.bib.text.match(/^@/gm) || []).length + " publications." +
+          (gh.dry ? " <b>Dry run is on</b>, so nothing will be committed." : ""), gh.dry ? "warn" : "ok");
+        refreshTarget();
+      })
+      .catch(function (err) {
+        gh.connected = false;
+        setStatus($("gh-status"), "Could not connect: " + esc(err.message), "err");
+        refreshTarget();
+      });
+  });
+
+  $("gh-forget").addEventListener("click", function () {
+    try { localStorage.removeItem(STORE_KEY); sessionStorage.removeItem(STORE_KEY); } catch (e) {}
+    $("gh-token").value = ""; gh.token = ""; gh.connected = false;
+    files = { people: null, projects: null, news: null, bib: null };
+    state = { people: null, projects: null, news: null, bibText: null };
+    dirty = { people: false, projects: false, news: false, bib: false };
+    connected = false;
+    preload();
+    renderRows("people"); renderRows("projects"); renderBibRows(); renderPostOptions();
+    setStatus($("gh-status"), "Token forgotten and files unloaded.", "ok");
+    refreshTarget();
+  });
+
+  /* --------------------------- saving locally ---------------------------
+     Publishing needs the GitHub repository to exist. Until it does — and any
+     time you would rather not commit — the same edits can be written straight
+     to the file on disk. Chrome and Edge can write in place after you pick the
+     file once; elsewhere this falls back to a download. */
+  var handles = {};   // key -> FileSystemFileHandle, once picked
+
+  function download(name, text) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  async function saveLocal(key, filename, text) {
+    if (handles[key]) {
+      var w = await handles[key].createWritable();
+      await w.write(text); await w.close();
+      return "saved to " + filename;
+    }
+    if (window.showSaveFilePicker) {
+      try {
+        handles[key] = await window.showSaveFilePicker({ suggestedName: filename });
+        var w2 = await handles[key].createWritable();
+        await w2.write(text); await w2.close();
+        return "saved to " + filename + " — later saves go straight there";
+      } catch (e) {
+        if (e && e.name === "AbortError") return null;   // user cancelled
+        throw e;
+      }
+    }
+    download(filename, text);
+    return "downloaded " + filename + " — move it into the repository, replacing the old one";
+  }
+
+  function wireSave(btn, key, filename, build, statusEl) {
+    $(btn).addEventListener("click", function () {
+      var text;
+      try { text = build(); }
+      catch (e) { setStatus($(statusEl), "Nothing to save yet.", "err"); return; }
+      saveLocal(key, filename, text)
+        .then(function (msg) {
+          if (msg) setStatus($(statusEl), msg + ". Commit it when you are ready.", "ok");
+        })
+        .catch(function (err) {
+          setStatus($(statusEl), "Could not save: " + esc(err.message), "err");
+        });
+    });
+  }
+
+  wireSave("people-save", "people", "people.json",
+    function () { return JSON.stringify(state.people, null, 4) + "\n"; }, "people-status");
+  wireSave("projects-save", "projects", "projects.json",
+    function () { return JSON.stringify(state.projects, null, 4) + "\n"; }, "projects-status");
+  wireSave("posts-save", "news", "news.json",
+    function () { return JSON.stringify(state.news, null, 4) + "\n"; }, "posts-status");
+  wireSave("bib-save", "bib", "biblio.bib",
+    function () { return state.bibText; }, "bib-status");
+
+  /* ------------------------- editable lists ------------------------- */
+  var LIST = {
+    people: { key: "people", rows: "people-rows", label: function (p) {
+        return { title: p.name, sub: p.title || "", badge: p.alumni ? "alumni" : (p.role || "") };
+      } },
+    projects: { key: "projects", rows: "projects-rows", label: function (p) {
+        var vis = (p.visibility || "public").toLowerCase();
+        return { title: p.name, sub: p.tagline || "",
+                 badge: vis === "public" ? (p.language || "") : vis };
+      } }
+  };
+
+  function items(kind) {
+    if (!state[kind]) return null;
+    return kind === "people" ? state.people.people : state.projects.projects;
+  }
+
+  function renderRows(kind) {
+    var cfg = LIST[kind], box = $(cfg.rows), list = items(kind);
+    if (!list) {
+      box.innerHTML = '<div class="row"><span class="label" style="color:var(--text-muted)">' +
+        "Loading…</span></div>";
+      refreshButtons(); return;
+    }
+    box.innerHTML = list.map(function (it, i) {
+      var l = cfg.label(it);
+      return '<div class="row' + (editing[kind] === i ? " editing" : "") + '">' +
+        '<span class="grab">' + (i + 1) + "</span>" +
+        '<span class="label"><b>' + esc(l.title) + "</b><span>" + esc(l.sub) + "</span></span>" +
+        (l.badge ? '<span class="role-badge">' + esc(l.badge) + "</span>" : "") +
+        '<span class="acts">' +
+          '<button class="icon-act" data-act="up" data-i="' + i + '" title="Move up">↑</button>' +
+          '<button class="icon-act" data-act="down" data-i="' + i + '" title="Move down">↓</button>' +
+          '<button class="icon-act" data-act="edit" data-i="' + i + '" title="Edit">✎</button>' +
+          '<button class="icon-act del" data-act="del" data-i="' + i + '" title="Delete">✕</button>' +
+        "</span></div>";
+    }).join("") || '<div class="row"><span class="label" style="color:var(--text-muted)">Empty.</span></div>';
+    refreshButtons();
+  }
+
+  function listClick(kind) {
+    return function (ev) {
+      var b = ev.target.closest("[data-act]");
+      if (!b) return;
+      var i = +b.dataset.i, list = items(kind);
+      if (!list) return;
+      if (b.dataset.act === "up" && i > 0) {
+        list.splice(i - 1, 0, list.splice(i, 1)[0]); dirty[kind] = true;
+      } else if (b.dataset.act === "down" && i < list.length - 1) {
+        list.splice(i + 1, 0, list.splice(i, 1)[0]); dirty[kind] = true;
+      } else if (b.dataset.act === "del") {
+        if (!confirm("Remove “" + (list[i].name || "this entry") + "” from the list?")) return;
+        list.splice(i, 1); dirty[kind] = true;
+        if (editing[kind] === i) { editing[kind] = null; (kind === "people" ? clearPerson : clearProject)(); }
+      } else if (b.dataset.act === "edit") {
+        editing[kind] = i;
+        (kind === "people" ? fillPerson : fillProject)(list[i], i);
+      }
+      renderRows(kind);
+    };
+  }
+  $("people-rows").addEventListener("click", listClick("people"));
+  $("projects-rows").addEventListener("click", listClick("projects"));
+
+  /* ------------------------------ people ------------------------------ */
+  var P_FIELDS = ["p-name", "p-role", "p-title", "p-topic", "p-photo", "p-web",
+                  "p-scholar", "p-orcid", "p-github", "p-linkedin", "p-email", "p-alumni"];
+  var P_LINKS = [["web", "p-web"], ["scholar", "p-scholar"], ["orcid", "p-orcid"],
+                 ["github", "p-github"], ["linkedin", "p-linkedin"], ["email", "p-email"]];
+
+  function currentPerson() {
+    // start from the original links so any key without a form field survives
+    var existing = (editing.people !== null && items("people") &&
+                    items("people")[editing.people] || {}).links || {};
+    var links = {};
+    Object.keys(existing).forEach(function (k) {
+      if (!P_LINKS.some(function (p) { return p[0] === k; })) links[k] = existing[k];
+    });
+    P_LINKS.forEach(function (pair) {
+      var v = $(pair[1]).value.trim();
+      if (v) links[pair[0]] = v;
+    });
+    var p = {
+      name: $("p-name").value.trim(),
+      role: $("p-role").value,
+      title: $("p-title").value.trim(),
+      topic: $("p-topic").value.trim(),
+      photo: $("p-photo").value.trim(),
+      links: links
+    };
+    if ($("p-alumni").checked) p.alumni = true;
+    return p;
+  }
+
+  function fillPerson(p, i) {
+    $("p-name").value = p.name || "";
+    $("p-role").value = p.role || "phd";
+    $("p-title").value = p.title || "";
+    $("p-topic").value = p.topic || "";
+    $("p-photo").value = p.photo || "";
+    var l = p.links || {};
+    $("p-web").value = l.web || ""; $("p-scholar").value = l.scholar || "";
+    $("p-orcid").value = l.orcid || ""; $("p-github").value = l.github || "";
+    $("p-linkedin").value = l.linkedin || ""; $("p-email").value = l.email || "";
+    $("p-alumni").checked = !!p.alumni;
+    $("person-form-title").textContent = "Edit person #" + (i + 1);
+    $("person-apply").textContent = "Update entry";
+    previewPerson();
+  }
+
+  function clearPerson() {
+    P_FIELDS.forEach(function (id) {
+      var el = $(id);
+      if (el.type === "checkbox") el.checked = false;
+      else if (el.tagName === "SELECT") el.selectedIndex = 1;
+      else el.value = "";
+    });
+    editing.people = null;
+    $("person-form-title").textContent = "Add person";
+    $("person-apply").textContent = "Add to list";
+    previewPerson();
+    renderRows("people");
+  }
+
+  function previewPerson() {
+    var p = currentPerson();
+    $("person-preview").innerHTML = p.name
+      ? '<div class="people-grid' + (p.role === "pi" ? " people-grid-lead" : "") + '">' +
+        window.Group.personCard(p, p.role === "pi") + "</div>"
+      : '<p class="no-results">Fill in a name to preview the card.</p>';
+  }
+  P_FIELDS.forEach(function (id) {
+    $(id).addEventListener("input", previewPerson);
+    $(id).addEventListener("change", previewPerson);
+  });
+
+  $("person-apply").addEventListener("click", function () {
+    var list = items("people");
+    if (!list) { setStatus($("people-status"), "Connect to GitHub first.", "err"); return; }
+    var p = currentPerson();
+    if (!p.name) { setStatus($("people-status"), "A name is required.", "err"); return; }
+    if (editing.people === null) list.push(p); else list[editing.people] = p;
+    dirty.people = true;
+    setStatus($("people-status"),
+      (editing.people === null ? "Added" : "Updated") +
+      " “" + esc(p.name) + "” in the list — not published yet.", "ok");
+    clearPerson();
+  });
+  $("person-cancel").addEventListener("click", clearPerson);
+  $("person-new").addEventListener("click", function () {
+    clearPerson(); $("p-name").focus();
+  });
+
+  $("people-publish").addEventListener("click", function () {
+    $("people-publish").disabled = true;
+    setStatus($("people-status"), gh.dry ? "Dry run…" : "Committing…", "busy");
+    commitFile("people", function () {
+      return JSON.stringify(state.people, null, 4) + "\n";
+    }, "Update people")
+      .then(function (res) {
+        if (!res.dry) dirty.people = false;
+        refreshButtons();
+        setStatus($("people-status"), commitLink(res, "people.json"), res.dry ? "warn" : "ok");
+      })
+      .catch(function (err) {
+        refreshButtons();
+        setStatus($("people-status"), "Could not publish: " + esc(err.message), "err");
+      });
+  });
+
+  /* ----------------------------- projects ----------------------------- */
+  var J_FIELDS = ["j-name", "j-repo", "j-homepage", "j-tagline", "j-description",
+                  "j-language", "j-tags", "j-visibility"];
+
+  function currentProject() {
+    var p = {
+      name: $("j-name").value.trim(),
+      repo: $("j-repo").value.trim(),
+      tagline: $("j-tagline").value.trim(),
+      description: $("j-description").value.trim(),
+      language: $("j-language").value.trim(),
+      tags: $("j-tags").value.split(",").map(function (t) { return t.trim(); }).filter(Boolean),
+      visibility: $("j-visibility").value
+    };
+    var hp = $("j-homepage").value.trim();
+    if (hp) p.homepage = hp;
+    return p;
+  }
+
+  function fillProject(p, i) {
+    $("j-name").value = p.name || ""; $("j-repo").value = p.repo || "";
+    $("j-homepage").value = p.homepage || ""; $("j-tagline").value = p.tagline || "";
+    $("j-description").value = p.description || ""; $("j-language").value = p.language || "";
+    $("j-tags").value = (p.tags || []).join(", ");
+    $("j-visibility").value = p.visibility || "public";
+    $("project-form-title").textContent = "Edit project #" + (i + 1);
+    $("project-apply").textContent = "Update entry";
+    previewProject();
+  }
+
+  function clearProject() {
+    J_FIELDS.forEach(function (id) { $(id).value = ""; });
+    $("j-visibility").value = "public";
+    editing.projects = null;
+    $("project-form-title").textContent = "Add project";
+    $("project-apply").textContent = "Add to list";
+    previewProject();
+    renderRows("projects");
+  }
+
+  function previewProject() {
+    var p = currentProject();
+    $("project-preview").innerHTML = p.name
+      ? '<div class="project-grid">' + window.Group.projectCard(p) + "</div>"
+      : '<p class="no-results">Fill in a name to preview the card.</p>';
+  }
+  J_FIELDS.forEach(function (id) { $(id).addEventListener("input", previewProject); });
+
+  $("project-apply").addEventListener("click", function () {
+    var list = items("projects");
+    if (!list) { setStatus($("projects-status"), "Connect to GitHub first.", "err"); return; }
+    var p = currentProject();
+    if (!p.name) { setStatus($("projects-status"), "A name is required.", "err"); return; }
+    if (editing.projects === null) list.push(p); else list[editing.projects] = p;
+    dirty.projects = true;
+    setStatus($("projects-status"),
+      (editing.projects === null ? "Added" : "Updated") +
+      " “" + esc(p.name) + "” in the list — not published yet.", "ok");
+    clearProject();
+  });
+  $("project-cancel").addEventListener("click", clearProject);
+  $("project-new").addEventListener("click", function () { clearProject(); $("j-name").focus(); });
+
+  $("projects-publish").addEventListener("click", function () {
+    $("projects-publish").disabled = true;
+    setStatus($("projects-status"), gh.dry ? "Dry run…" : "Committing…", "busy");
+    commitFile("projects", function () {
+      return JSON.stringify(state.projects, null, 4) + "\n";
+    }, "Update projects")
+      .then(function (res) {
+        if (!res.dry) dirty.projects = false;
+        refreshButtons();
+        setStatus($("projects-status"), commitLink(res, "projects.json"), res.dry ? "warn" : "ok");
+      })
+      .catch(function (err) {
+        refreshButtons();
+        setStatus($("projects-status"), "Could not publish: " + esc(err.message), "err");
+      });
+  });
+
+  /* ================================ NEWS ================================ */
+
+  function localNow() {
+    var d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+    return d.toISOString().slice(0, 16);
+  }
+
+  function posts() { return state.news ? state.news.news : null; }
+
+  function currentPost() {
+    var when = $("n-date").value ? new Date($("n-date").value) : new Date();
+    var post = {
+      text: $("n-text").value.trim(),
+      image: $("n-image").value.trim(),
+      timestamp: when.toISOString().replace(/\.\d{3}Z$/, "Z"),
+      linkedin: $("n-linkedin").value.trim()
+    };
+    var title = $("n-title").value.trim();
+    if (title) post.title = title;
+    if ($("n-kind").value) post.kind = $("n-kind").value;
+    return post;
+  }
+
+  function postLabel(p) {
+    var d = new Date(p.timestamp);
+    var date = isNaN(d) ? "?" : d.toLocaleDateString("en-GB",
+      { day: "numeric", month: "short", year: "numeric" });
+    var words = (p.title || p.text || "").replace(/\s+/g, " ").trim();
+    if (words.length > 62) words = words.slice(0, 60) + "…";
+    return date + " — " + words;
+  }
+
+  function renderPostOptions() {
+    var sel = $("post-select"), list = posts();
+    if (!list) {
+      sel.innerHTML = '<option value="">Loading…</option>';
+      $("post-count").textContent = ""; $("post-delete").disabled = true;
+      refreshButtons(); return;
+    }
+    var ordered = list.map(function (p, i) { return { p: p, i: i }; })
+      .sort(function (a, b) { return new Date(b.p.timestamp) - new Date(a.p.timestamp); });
+    var html = '<option value="">— New post —</option>', year = null;
+    ordered.forEach(function (o) {
+      var y = String(new Date(o.p.timestamp).getFullYear() || "Undated");
+      if (y !== year) {
+        if (year !== null) html += "</optgroup>";
+        html += '<optgroup label="' + esc(y) + '">'; year = y;
+      }
+      html += '<option value="' + o.i + '">' + esc(postLabel(o.p)) + "</option>";
+    });
+    if (year !== null) html += "</optgroup>";
+    sel.innerHTML = html;
+    sel.value = editing.news === null ? "" : String(editing.news);
+    $("post-count").textContent = "— " + ordered.length + (ordered.length === 1 ? " post" : " posts");
+    $("post-delete").disabled = editing.news === null;
+    refreshButtons();
+  }
+
+  $("post-select").addEventListener("change", function () {
+    var v = $("post-select").value, list = posts();
+    if (v === "" || !list) { clearPost(); return; }
+    var i = +v, p = list[i];
+    if (!p) return;
+    editing.news = i;
+    $("n-text").value = p.text || "";
+    $("n-kind").value = p.kind || "";
+    $("n-title").value = p.title || "";
+    $("n-image").value = p.image || "";
+    $("n-linkedin").value = p.linkedin || "";
+    var d = new Date(p.timestamp);
+    $("n-date").value = isNaN(d) ? localNow()
+      : new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    $("post-form-title").textContent = "Edit news post";
+    $("post-apply").textContent = "Update entry";
+    previewPost();
+    renderPostOptions();
+  });
+
+  $("post-delete").addEventListener("click", function () {
+    var list = posts();
+    if (editing.news === null || !list) return;
+    var p = list[editing.news];
+    if (!p || !confirm("Remove the post from " + postLabel(p) + "?")) return;
+    list.splice(editing.news, 1);
+    dirty.news = true;
+    setStatus($("posts-status"), "Removed the post — not published yet.", "ok");
+    clearPost();
+  });
+
+  function clearPost() {
+    ["n-text", "n-title", "n-image", "n-linkedin"].forEach(function (id) { $(id).value = ""; });
+    $("n-kind").value = "";
+    $("n-date").value = localNow();
+    editing.news = null;
+    $("post-form-title").textContent = "Add news post";
+    $("post-apply").textContent = "Add to list";
+    previewPost();
+    renderPostOptions();
+  }
+
+  function previewPost() {
+    var p = currentPost(), box = $("news-preview-box");
+    if (!p.text) {
+      box.innerHTML = '<p class="no-results">Start typing to preview the post.</p>';
+      setStatus($("posts-status"), ""); return;
+    }
+    box.innerHTML = '<ol class="timeline"><li class="tl-item">' + window.News.cardHtml(p) + "</li></ol>";
+    var kind = p.kind || window.News.kindOf(p);
+    setStatus($("posts-status"),
+      "Category: " + kind + (p.kind ? " (set manually)." : " (guessed from the text)."), "ok");
+  }
+  ["n-text", "n-kind", "n-date", "n-title", "n-image", "n-linkedin"].forEach(function (id) {
+    $(id).addEventListener("input", previewPost);
+    $(id).addEventListener("change", previewPost);
+  });
+
+  $("post-apply").addEventListener("click", function () {
+    var list = posts();
+    if (!list) { setStatus($("posts-status"), "Nothing loaded yet.", "err"); return; }
+    var p = currentPost();
+    if (!p.text) { setStatus($("posts-status"), "Write the post text first.", "err"); return; }
+    if (editing.news === null) list.unshift(p); else list[editing.news] = p;
+    dirty.news = true;
+    setStatus($("posts-status"),
+      (editing.news === null ? "Added" : "Updated") + " the post — not published yet.", "ok");
+    clearPost();
+  });
+
+  $("post-cancel").addEventListener("click", clearPost);
+
+  $("posts-publish").addEventListener("click", function () {
+    $("posts-publish").disabled = true;
+    setStatus($("posts-status"), gh.dry ? "Dry run…" : "Committing…", "busy");
+    commitFile("news", function () {
+      return JSON.stringify(state.news, null, 4) + "\n";
+    }, "Update news")
+      .then(function (res) {
+        if (!res.dry) dirty.news = false;
+        refreshButtons();
+        setStatus($("posts-status"), commitLink(res, "news.json"), res.dry ? "warn" : "ok");
+      })
+      .catch(function (err) {
+        refreshButtons();
+        setStatus($("posts-status"), "Could not publish: " + esc(err.message), "err");
+      });
+  });
+
+  /* --------------------------- publications --------------------------- */
+  var EXTRA_MAP = { url: "x-url", Artifact: "x-artifact", Award: "x-award", Abstract: "x-abstract" };
+
+  function withExtras(raw) {
+    var out = raw.trim(), close = out.lastIndexOf("}");
+    if (close === -1) return out;
+    var head = out.slice(0, close).replace(/\s*,?\s*$/, ""), add = [];
+    Object.keys(EXTRA_MAP).forEach(function (f) {
+      var v = $(EXTRA_MAP[f]).value.trim();
+      if (!v || new RegExp("^\\s*" + f + "\\s*=", "im").test(out)) return;
+      add.push("\n\t" + f.padEnd(24) + " = {" + v + "}");
+    });
+    return add.length ? head + "," + add.join(",") + "\n}" : out;
+  }
+
+  function insertEntry(bib, entry) {
+    var at = bib.search(/^@/m);
+    if (at === -1) return bib.replace(/\s*$/, "") + "\n\n" + entry + "\n";
+    return bib.slice(0, at) + entry + "\n\n" + bib.slice(at);
+  }
+
+  /* Entries carry their own source range, so an entry can be replaced or cut
+     out of the file without disturbing anything around it. */
+  function bibList() {
+    if (!state.bibText) return [];
+    try { return BibTeX.parse(state.bibText); } catch (e) { return []; }
+  }
+
+  function replaceEntry(i, raw) {
+    var e = bibList()[i];
+    if (!e) return;
+    state.bibText = state.bibText.slice(0, e.range[0]) + raw + state.bibText.slice(e.range[1]);
+  }
+
+  function removeEntry(i) {
+    var e = bibList()[i];
+    if (!e) return;
+    var before = state.bibText.slice(0, e.range[0]).replace(/\s*$/, "");
+    var after = state.bibText.slice(e.range[1]).replace(/^\s*/, "");
+    state.bibText = (before ? before + "\n\n" : "") + after;
+    state.bibText = state.bibText.replace(/\n{3,}/g, "\n\n").replace(/\s*$/, "\n");
+  }
+
+  function shortAuthors(a) {
+    if (!a) return "";
+    var list = a.split(/\s+and\s+/);
+    var names = list.slice(0, 2).map(function (n) {
+      n = n.trim();
+      if (n.indexOf(",") !== -1) { var q = n.split(","); n = q[1].trim() + " " + q[0].trim(); }
+      return n;
+    });
+    return names.join(", ") + (list.length > 2 ? " et al." : "");
+  }
+
+  function shortVenue(e) {
+    var v = e.fields.booktitle || e.fields.journal ||
+            (e.fields.eprint ? "arXiv:" + e.fields.eprint : "") ||
+            (e.type === "phdthesis" ? "PhD thesis" : "");
+    return v.length > 78 ? v.slice(0, 76) + "…" : v;
+  }
+
+  /* Newest first, grouped by year with <optgroup>. Option values are the
+     entry's real index in the file, so ordering here never affects editing. */
+  function renderBibRows() {
+    var sel = $("bib-select");
+    if (state.bibText === null) {
+      sel.innerHTML = '<option value="">Loading…</option>';
+      $("bib-count").textContent = "";
+      $("bib-delete").disabled = true;
+      refreshButtons(); return;
+    }
+    var ordered = bibList().map(function (e, i) { return { e: e, i: i }; })
+      .sort(function (a, b) {
+        return (parseInt(b.e.fields.year, 10) || 0) - (parseInt(a.e.fields.year, 10) || 0);
+      });
+
+    var html = '<option value="">— New publication —</option>';
+    var year = null;
+    ordered.forEach(function (o) {
+      var y = o.e.fields.year || "Undated";
+      if (y !== year) {
+        if (year !== null) html += "</optgroup>";
+        html += '<optgroup label="' + esc(y) + '">';
+        year = y;
+      }
+      var title = o.e.fields.title || o.e.key;
+      var who = shortAuthors(o.e.fields.author);
+      html += '<option value="' + o.i + '"' + (editing.bib === o.i ? " selected" : "") + ">" +
+        esc(title.length > 78 ? title.slice(0, 76) + "…" : title) +
+        (who ? esc(" — " + who) : "") + "</option>";
+    });
+    if (year !== null) html += "</optgroup>";
+
+    sel.innerHTML = html;
+    sel.value = editing.bib === null ? "" : String(editing.bib);
+    $("bib-count").textContent = "— " + ordered.length +
+      (ordered.length === 1 ? " entry" : " entries");
+    $("bib-delete").disabled = editing.bib === null;
+    refreshButtons();
+  }
+
+  $("bib-select").addEventListener("change", function () {
+    var v = $("bib-select").value;
+    if (v === "") { clearBib(); return; }
+    var i = +v, e = bibList()[i];
+    if (!e) return;
+    editing.bib = i;
+    $("bib-input").value = e.raw;
+    Object.values(EXTRA_MAP).forEach(function (id) { $(id).value = ""; });
+    $("bib-form-title").textContent = "Edit publication";
+    $("bib-apply").textContent = "Update entry";
+    refreshPub();
+    renderBibRows();
+  });
+
+  $("bib-delete").addEventListener("click", function () {
+    if (editing.bib === null) return;
+    var e = bibList()[editing.bib];
+    if (!e) return;
+    if (!confirm("Remove “" + (e.fields.title || e.key) + "” from the publication list?")) return;
+    removeEntry(editing.bib);
+    dirty.bib = true;
+    setStatus($("bib-status"), "Removed “" + esc(e.fields.title || e.key) +
+      "” — not published yet.", "ok");
+    clearBib();
+  });
+
+  function clearBib() {
+    $("bib-input").value = "";
+    Object.values(EXTRA_MAP).forEach(function (id) { $(id).value = ""; });
+    editing.bib = null;
+    $("bib-form-title").textContent = "Add publication";
+    $("bib-apply").textContent = "Add to list";
+    refreshPub();
+    renderBibRows();
+  }
+
+  function refreshPub() {
+    var raw = $("bib-input").value.trim();
+    if (!raw) {
+      $("pub-preview").innerHTML = '<p class="no-results">Paste a BibTeX entry to preview it.</p>';
+      $("bib-output").textContent = "—";
+      setStatus($("bib-status"), ""); $("bib-copy").disabled = true; refreshButtons(); return;
+    }
+    var merged = withExtras(raw);
+    $("bib-output").textContent = merged;
+    var entries;
+    try { entries = BibTeX.parse(merged); }
+    catch (err) {
+      $("pub-preview").innerHTML = '<p class="no-results">Could not parse that entry.</p>';
+      setStatus($("bib-status"), "BibTeX error: " + esc(err.message), "err");
+      $("bib-copy").disabled = true; refreshButtons(); return;
+    }
+    if (!entries.length) {
+      setStatus($("bib-status"), "No @entry found.", "err");
+      $("bib-copy").disabled = true; refreshButtons(); return;
+    }
+    $("pub-preview").innerHTML = entries.map(window.Publications.cardHtml).join("");
+    window.Publications.bindFoldouts($("pub-preview"));
+    var warn = [];
+    entries.forEach(function (e) {
+      ["author", "title", "year"].forEach(function (f) { if (!e.fields[f]) warn.push("missing " + f); });
+      // a duplicate key only matters when adding, or when renaming onto another entry
+      var clash = bibList().some(function (x, i) { return i !== editing.bib && x.key === e.key; });
+      if (clash) warn.push('the key "' + e.key + '" is already used by another entry');
+    });
+    setStatus($("bib-status"), warn.length ? "Check: " + esc(warn.join("; ")) + "."
+      : "Looks good — parsed cleanly.", warn.length ? "warn" : "ok");
+    $("bib-copy").disabled = false;
+    refreshButtons();
+  }
+  ["bib-input", "x-url", "x-artifact", "x-award", "x-abstract"].forEach(function (id) {
+    $(id).addEventListener("input", refreshPub);
+  });
+
+  $("bib-apply").addEventListener("click", function () {
+    if (state.bibText === null) { setStatus($("bib-status"), "Nothing loaded yet.", "err"); return; }
+    var raw = $("bib-input").value.trim();
+    if (!raw) { setStatus($("bib-status"), "Paste a BibTeX entry first.", "err"); return; }
+    var merged = withExtras(raw), entries;
+    try { entries = BibTeX.parse(merged); }
+    catch (e) { setStatus($("bib-status"), "Fix the BibTeX error first.", "err"); return; }
+    if (!entries.length) { setStatus($("bib-status"), "No @entry found.", "err"); return; }
+    var title = entries[0].fields.title || entries[0].key;
+    if (editing.bib === null) state.bibText = insertEntry(state.bibText, merged);
+    else replaceEntry(editing.bib, merged);
+    dirty.bib = true;
+    setStatus($("bib-status"),
+      (editing.bib === null ? "Added" : "Updated") + " “" + esc(title) + "” — not published yet.", "ok");
+    clearBib();
+  });
+
+  $("bib-cancel").addEventListener("click", clearBib);
+
+  $("bib-publish").addEventListener("click", function () {
+    $("bib-publish").disabled = true;
+    setStatus($("bib-status"), gh.dry ? "Dry run…" : "Committing…", "busy");
+    commitFile("bib", function () { return state.bibText; }, "Update publications")
+      .then(function (res) {
+        if (!res.dry) dirty.bib = false;
+        refreshButtons();
+        setStatus($("bib-status"), commitLink(res, "biblio.bib"), res.dry ? "warn" : "ok");
+      })
+      .catch(function (err) {
+        refreshButtons();
+        setStatus($("bib-status"), "Could not publish: " + esc(err.message), "err");
+      });
+  });
+
+  $("bib-copy").addEventListener("click", function () {
+    navigator.clipboard.writeText(withExtras($("bib-input").value)).then(function () {
+      setStatus($("bib-status"), "Entry copied.", "ok");
+    });
+  });
+
+  /* Show the real lists straight away by reading the site's own files. These are
+     view-and-stage only; publishing still requires connecting to GitHub. */
+  function preload() {
+    if (location.protocol === "file:") return;
+    fetch("../" + PATHS.people).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && !connected) { state.people = d; renderRows("people"); } })
+      .catch(function () {});
+    fetch("../" + PATHS.projects).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && !connected) { state.projects = d; renderRows("projects"); } })
+      .catch(function () {});
+    fetch("../" + PATHS.news).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && !connected) { state.news = d; renderPostOptions(); } })
+      .catch(function () {});
+    fetch("../" + PATHS.bib).then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (t) { if (t && !connected) { state.bibText = t; renderBibRows(); } })
+      .catch(function () {});
+  }
+
+  /* expose internals so tools/selftest.py can drive this headlessly */
+  window.EditorInternals = {
+    b64encode: b64encode, b64decode: b64decode,
+    insertEntry: insertEntry, state: state, files: files, dirty: dirty
+  };
+
+  loadToken();
+  gh.dry = $("gh-dry").checked;
+  renderRows("people"); renderRows("projects"); renderBibRows();
+  clearPerson(); clearProject(); clearBib(); clearPost();
+  preload();
+  refreshTarget();
+})();
+</script>
+
+</body>
+</html>

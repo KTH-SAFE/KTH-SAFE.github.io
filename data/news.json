@@ -1,0 +1,13 @@
+{
+    "_comment": "Group news, newest first (the page sorts by timestamp, so order here does not matter). Fields: text (required, \\n for line breaks, URLs become short readable links), timestamp (ISO-8601, required), and optional title, image, linkedin, kind. 'kind' is one of hiring | research | award | talk | update and is guessed from the text when omitted. Add posts from tools/editor.html.",
+    "news": [
+        {
+            "text": "Two papers from the group appear in 2026. \"Forward Symbolic Execution for Trustworthy Automation of Binary Code Verification\" was presented at VMCAI 2026, and \"Automated Side-Channel Analysis of Cryptographic Protocol Implementations\" will appear at ACM CCS 2026.",
+            "title": "Papers at VMCAI 2026 and CCS 2026",
+            "image": "",
+            "timestamp": "2026-08-04T09:00:00Z",
+            "linkedin": "",
+            "kind": "research"
+        }
+    ]
+}

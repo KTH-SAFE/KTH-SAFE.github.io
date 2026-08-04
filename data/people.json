@@ -1,0 +1,100 @@
+{
+    "_comment": "Details below come from each person's KTH or UU profile page. The 'topic' lines that name a division are placeholders — replace them with the person's actual research topic. Copy an entry to add someone; 'photo' may be a file in img/ or a URL, and leaving it empty shows their initials. Add 'alumni': true to move an entry to the Alumni list.",
+    "people": [
+        {
+            "name": "Hamed Nemati",
+            "role": "pi",
+            "title": "Assistant Professor · Group leader",
+            "topic": "Systems security, formal methods, microarchitectural security",
+            "photo": "",
+            "links": {
+                "web": "https://hnemati.github.io/",
+                "scholar": "https://scholar.google.com/citations?user=E9nMgpgAAAAJ",
+                "github": "https://github.com/hnemati",
+                "email": "hnnemati@kth.se"
+            }
+        },
+        {
+            "name": "Ahmad Shabani",
+            "role": "postdoc",
+            "title": "Postdoctoral Researcher",
+            "topic": "Hardware security, Hardware Trojans, PUF-based authentication, and transient microarchitectural attacks",
+            "photo": "",
+            "links": {
+                "web": "https://ahmad-shabani.github.io/",
+                "scholar": "https://scholar.google.ca/citations?user=iU2Rx7UAAAAJ",
+                "orcid": "https://orcid.org/0000-0002-4690-4430",
+                "email": "ahmadsh@kth.se"
+            }
+        },
+        {
+            "name": "Can Aknesil",
+            "role": "postdoc",
+            "title": "Postdoctoral Researcher",
+            "topic": "Network and Systems Engineering",
+            "photo": "",
+            "links": {
+                "web": "https://www.canaknesil.com",
+                "github": "https://github.com/canaknesil",
+                "email": "aknesil@kth.se"
+            }
+        },
+        {
+            "name": "Andreas Lindner",
+            "role": "postdoc",
+            "title": "Postdoctoral Researcher — incoming",
+            "topic": "Formal verification and binary analysis · joining from Uppsala University",
+            "photo": "",
+            "links": {
+                "web": "https://www.uu.se/en/contact-and-organisation/staff?query=N24-2233",
+                "email": "andreas.lindner@angstrom.uu.se"
+            }
+        },
+        {
+            "name": "Siyao Liu",
+            "role": "phd",
+            "title": "PhD Student",
+            "topic": "Network and Systems Engineering",
+            "photo": "",
+            "links": {
+                "web": "https://www.kth.se/profile/siyaol?l=en",
+                "orcid": "https://orcid.org/0009-0006-9777-5938",
+                "email": "siyaol@kth.se"
+            }
+        },
+        {
+            "name": "Yufei Liu",
+            "role": "phd",
+            "title": "PhD Student",
+            "topic": "Network and Systems Engineering",
+            "photo": "",
+            "links": {
+                "web": "https://www.kth.se/profile/yufeiliu?l=en",
+                "orcid": "https://orcid.org/0009-0001-9336-0050",
+                "email": "yufeiliu@kth.se"
+            }
+        },
+        {
+            "name": "Xiwen Chen",
+            "role": "cosupervised",
+            "title": "PhD Student",
+            "topic": "Computing and Learning Systems, KTH",
+            "photo": "",
+            "links": {
+                "web": "https://www.kth.se/profile/xiwench?l=en",
+                "email": "xiwench@kth.se"
+            }
+        },
+        {
+            "name": "Knut Salomonsson",
+            "role": "cosupervised",
+            "title": "PhD Student",
+            "topic": "Computing and Learning Systems, KTH",
+            "photo": "",
+            "links": {
+                "web": "https://www.kth.se/profile/knutsa?l=en",
+                "email": "knutsa@kth.se"
+            }
+        }
+    ]
+}
