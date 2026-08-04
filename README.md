@@ -171,6 +171,11 @@ output and remove anything that does not fit.
 Optional per-entry fields: `Abstract`, `Artifact`, `Award`, `Miscellaneous`, plus the
 usual `url`, `doi` and `eprint`.
 
+PDFs live in `paper/` and are referenced relatively, e.g. `url = {paper/name.pdf}`.
+Keep the file in this repository rather than pointing at another site, so the group
+page does not break when that site changes. `tools/selftest.py` fails if an entry
+references a PDF that is not here.
+
 ## Deploying
 
 The organization has no Pages site yet. Create a repository named

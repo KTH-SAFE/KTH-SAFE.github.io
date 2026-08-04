@@ -395,6 +395,14 @@ def main():
         check("people.json parses", True, f"{len(people)} people")
         check("projects.json parses", True, f"{len(projects)} projects")
         check("biblio.bib has entries", n_pubs > 0, f"{n_pubs} entries")
+        # a relative url in the bibliography must exist in this repository,
+        # otherwise the PDF link 404s for visitors
+        rel = [u for u in re.findall(r"[Uu]rl\s*=\s*\{([^}]*)\}", bib)
+               if not u.startswith("http")]
+        missing = [u for u in rel if not (ROOT / u).is_file()]
+        check("every local paper link has its file",
+              not missing, f"missing: {missing}" if missing else f"{len(rel)} local PDFs")
+
         bad_roles = sorted({p.get("role") for p in people} - ROLES)
         check("every person has a known role", not bad_roles, f"unknown: {bad_roles}" if bad_roles else "")
         check("every person has a name", all(p.get("name") for p in people))
