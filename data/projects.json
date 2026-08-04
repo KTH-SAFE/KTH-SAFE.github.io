@@ -83,7 +83,7 @@
             "tags": [
                 "symbolic execution"
             ],
-            "visibility": "public"
+            "visibility": "hidden"
         }
     ]
 }
