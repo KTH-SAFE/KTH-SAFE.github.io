@@ -88,9 +88,17 @@ Edit `data/people.json`. Each entry looks like:
 ```
 
 Leave `photo` empty and the person's initials are shown instead, so the page looks
-finished before anyone sends a picture. Add `"alumni": true` to move someone to an
-Alumni list at the bottom. Empty groups disappear automatically, so deleting all the
-co-supervised entries removes that heading too.
+finished before anyone sends a picture. Empty groups disappear automatically, so
+deleting all the co-supervised entries removes that heading too.
+
+Ticking **Alumni** in the editor (or `"alumni": true` in the file) moves someone out of
+the cards and into an **Alumni** list at the foot of the People section. They keep their
+title, topic and links — the row is simply lighter than a card, so past members do not
+outweigh current ones. If `title` is empty their `role` supplies the label, and for
+alumni the `topic` line is a good place to say where they are now.
+
+Links may be written with or without a scheme: `example.com` is treated the same as
+`https://example.com`.
 
 ## News
 
