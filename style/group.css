@@ -223,16 +223,32 @@
 .p-link svg { width: .8rem; height: .8rem; fill: currentColor; }
 .p-link:hover { color: var(--accent); border-color: var(--accent); }
 
+/* Alumni keep their title, topic and links, but sit in a lighter list rather
+   than cards, so past members never outweigh current ones. */
 .alumni-list {
   list-style: none;
   padding: 0;
   margin: 0;
-  columns: 2;
-  column-gap: 2rem;
-  font-size: .9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
 }
-.alumni-list li { padding: .2rem 0; break-inside: avoid; }
-@media (max-width: 40rem) { .alumni-list { columns: 1; } }
+.alum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+  padding: .7rem .95rem;
+  border-bottom: 1px solid var(--border);
+}
+.alum:last-child { border-bottom: 0; }
+.alum-main { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .6rem; min-width: 0; }
+.alum-name { font-weight: 600; font-size: .95rem; }
+.alum-role { font-size: .82rem; color: var(--accent); }
+.alum-topic { font-size: .84rem; color: var(--text-muted); flex-basis: 100%; }
+.alum .p-links { margin-top: 0; }
 
 /* --------------------------------------------------------------------------
    Projects

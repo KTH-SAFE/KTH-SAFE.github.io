@@ -410,9 +410,18 @@ def main():
                   console[0][:120] if console else "")
 
         idx = doms["index.html"]
-        check("index.html shows every person",
-              idx.count('class="person') == len(people),
-              f"{idx.count(chr(34) + 'person')} shown vs {len(people)}")
+        active = [p for p in people if not p.get("alumni")]
+        past = [p for p in people if p.get("alumni")]
+        check("index.html shows every current member as a card",
+              idx.count('<article class="person') == len(active),
+              f"{idx.count(chr(60) + 'article class=' + chr(34) + 'person')} cards vs {len(active)} active")
+        check("index.html lists every alumnus",
+              idx.count('<li class="alum"') == len(past),
+              f"{idx.count(chr(60) + 'li class=' + chr(34) + 'alum' + chr(34))} vs {len(past)} alumni")
+        for a in past:
+            check(f"alumnus \"{a['name']}\" appears in the Alumni list", a["name"] in idx)
+        check("no scheme-less link is emitted as a relative URL",
+              'href="FaezehNasrabadi' not in idx and 'href="www.' not in idx)
         visible = [p for p in projects if (p.get("visibility") or "public").lower() != "hidden"]
         hidden = [p for p in projects if (p.get("visibility") or "public").lower() == "hidden"]
         cards = idx.count('<article class="project')
