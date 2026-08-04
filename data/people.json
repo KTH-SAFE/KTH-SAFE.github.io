@@ -51,6 +51,19 @@
             }
         },
         {
+            "name": "Hugues de Valon",
+            "role": "engineer",
+            "title": "Research Engineer",
+            "topic": "Network and Systems Engineering",
+            "photo": "",
+            "links": {
+                "web": "https://www.kth.se/profile/huguesdv?l=en",
+                "github": "https://github.com/hug-dev",
+                "linkedin": "https://www.linkedin.com/in/huguesdevalon",
+                "email": "huguesdv@kth.se"
+            }
+        },
+        {
             "name": "Siyao Liu",
             "role": "phd",
             "title": "PhD Student",

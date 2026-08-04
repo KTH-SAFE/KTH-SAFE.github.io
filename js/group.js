@@ -32,13 +32,14 @@
   };
 
   var ROLE_LABELS = {
-    pi: "Group leader", postdoc: "Postdoc",
+    pi: "Group leader", postdoc: "Postdoc", engineer: "Research Engineer",
     phd: "PhD Student", cosupervised: "Co-supervised PhD Student"
   };
 
   var GROUPS = [
     { role: "pi", heading: null },
     { role: "postdoc", heading: "Postdocs" },
+    { role: "engineer", heading: "Research Engineers" },
     { role: "phd", heading: "PhD Students" },
     { role: "cosupervised", heading: "Co-supervised PhD Students" }
   ];

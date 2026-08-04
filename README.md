@@ -79,7 +79,7 @@ Edit `data/people.json`. Each entry looks like:
 ```json
 {
   "name": "...",
-  "role": "pi | postdoc | phd | cosupervised",
+  "role": "pi | postdoc | engineer | phd | cosupervised",
   "title": "PhD Student",
   "topic": "One short line about their work",
   "photo": "img/name.jpg",
