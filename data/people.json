@@ -95,6 +95,18 @@
                 "web": "https://www.kth.se/profile/knutsa?l=en",
                 "email": "knutsa@kth.se"
             }
+        },
+        {
+            "name": "Faezeh Nasrabadi",
+            "role": "phd",
+            "title": "",
+            "topic": "Security protocols analysis and binary verification",
+            "photo": "",
+            "links": {
+                "web": "FaezehNasrabadi.github.io",
+                "github": "https://github.com/FaezehNasrabadi"
+            },
+            "alumni": true
         }
     ]
 }
