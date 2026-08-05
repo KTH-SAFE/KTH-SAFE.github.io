@@ -31,7 +31,7 @@
             "name": "Can Aknesil",
             "role": "postdoc",
             "title": "Postdoctoral Researcher",
-            "topic": "(EM and Power) Side channel analysis, FPGA security",
+            "topic": "(EM and Power) Side channel analysis, Hardware security",
             "photo": "",
             "links": {
                 "web": "https://www.canaknesil.com",
@@ -67,7 +67,7 @@
             "name": "Siyao Liu",
             "role": "phd",
             "title": "PhD Student",
-            "topic": "Network and Systems Engineering",
+            "topic": "Formal verification, Information flow analysis",
             "photo": "",
             "links": {
                 "web": "https://www.kth.se/profile/siyaol?l=en",
@@ -79,7 +79,7 @@
             "name": "Yufei Liu",
             "role": "phd",
             "title": "PhD Student",
-            "topic": "Network and Systems Engineering",
+            "topic": "Formal verification, Security protocol analysis, ML",
             "photo": "",
             "links": {
                 "web": "https://www.kth.se/profile/yufeiliu?l=en",
@@ -91,7 +91,7 @@
             "name": "Xiwen Chen",
             "role": "cosupervised",
             "title": "PhD Student",
-            "topic": "Computing and Learning Systems, KTH",
+            "topic": "ML in formal verification",
             "photo": "",
             "links": {
                 "web": "https://www.kth.se/profile/xiwench?l=en",
@@ -102,7 +102,7 @@
             "name": "Knut Salomonsson",
             "role": "cosupervised",
             "title": "PhD Student",
-            "topic": "Computing and Learning Systems, KTH",
+            "topic": "ML in formal verification",
             "photo": "",
             "links": {
                 "web": "https://www.kth.se/profile/knutsa?l=en",
@@ -113,7 +113,7 @@
             "name": "Faezeh Nasrabadi",
             "role": "phd",
             "title": "",
-            "topic": "Security protocols analysis and binary verification",
+            "topic": "Security protocols analysis, binary verification",
             "photo": "",
             "links": {
                 "web": "FaezehNasrabadi.github.io",
