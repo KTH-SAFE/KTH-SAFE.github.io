@@ -56,6 +56,7 @@
     if (host === "github.com") return "github.com" + path;
     if (host === "doi.org") return "doi.org" + path;
     if (/kth\.se$/.test(host) && /lediga-jobb/.test(path)) return "kth.se job ad";
+    if (/kth\.se$/.test(host) && /\/nyheter\//.test(path)) return "kth.se news";
     if (path.length > 22) return host + "/…";
     return host + path;
   }

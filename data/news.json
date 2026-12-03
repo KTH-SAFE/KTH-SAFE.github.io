@@ -10,7 +10,7 @@
             "kind": "update"
         },
         {
-            "text": "Our paper \"Automated Side-Channel Analysis of Cryptographic Protocol Implementations\" received a Distinguished Paper Award at ACM CCS 2026. The paper is by Faezeh Nasrabadi, Robert Künnemann and Hamed Nemati.\n\nIt presents a toolchain that extracts protocol-relevant models from real binaries and analyses them under explicit leakage contracts for constant-time and Spectre-PHT-style speculative observations. The case studies cover WhatsApp Desktop's session management and double ratchet, and the Basic Access Control protocol used in e-passports.\n\nThe full list of awards is at https://www.sigsac.org/ccs/CCS2026/program/awards.html",
+            "text": "Our paper \"Automated Side-Channel Analysis of Cryptographic Protocol Implementations\" received a Distinguished Paper Award at ACM CCS 2026. The paper is by Faezeh Nasrabadi, Robert Künnemann and Hamed Nemati.\n\nIt presents a toolchain that extracts protocol-relevant models from real binaries and analyses them under explicit leakage contracts for constant-time and Spectre-PHT-style speculative observations. The case studies cover WhatsApp Desktop's session management and double ratchet, and the Basic Access Control protocol used in e-passports.\n\nThe full list of awards is at https://www.sigsac.org/ccs/CCS2026/program/awards.html\n\nKTH EECS wrote about the work in \"New research method uncovers security leaks previously overlooked\": https://www.kth.se/en/eecs/nyheter/ny-forskningsmetod-hittar-sakerhetslackor-som-tidigare-missats-1.1511572",
             "image": "",
             "timestamp": "2026-12-03T12:00:00Z",
             "linkedin": "",
