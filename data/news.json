@@ -72,6 +72,14 @@
             "linkedin": "",
             "title": "Paper accepted at CSF 2027",
             "kind": "research"
+        },
+        {
+            "text": "Our paper \"Serberus: Protecting Cryptographic Code from Spectres at Compile-Time\", by Nicholas Mosier, Hamed Nemati, John C. Mitchell and Caroline Trippel, was selected for Top Picks in Hardware and Embedded Security 2025. Serberus appeared at the 45th IEEE Symposium on Security and Privacy and is the first comprehensive mitigation for hardening constant-time code against Spectre attacks on existing hardware.",
+            "image": "",
+            "timestamp": "2026-03-08T09:00:00Z",
+            "linkedin": "",
+            "title": "Serberus selected for Top Picks in Hardware and Embedded Security 2025",
+            "kind": "award"
         }
     ]
 }
