@@ -42,12 +42,15 @@
         {
             "name": "Andreas Lindner",
             "role": "postdoc",
-            "title": "Postdoctoral Researcher — incoming",
-            "topic": "Formal verification and binary analysis · joining from Uppsala University",
+            "title": "Postdoctoral Researcher",
+            "topic": "Security protocol verification, Microarchitectural side channels",
             "photo": "",
             "links": {
-                "web": "https://www.uu.se/en/contact-and-organisation/staff?query=N24-2233",
-                "email": "andreas.lindner@angstrom.uu.se"
+                "web": "https://www.kth.se/profile/lindnera?l=en",
+                "scholar": "https://scholar.google.ca/citations?user=pt4fNhEAAAAJ",
+                "orcid": "https://orcid.org/0000-0001-5311-1781",
+                "github": "https://github.com/andreaslindner",
+                "email": "andili@kth.se"
             }
         },
         {
