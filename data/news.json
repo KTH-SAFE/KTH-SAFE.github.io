@@ -2,12 +2,52 @@
     "_comment": "Group news, newest first (the page sorts by timestamp, so order here does not matter). Fields: text (required, \\n for line breaks, URLs become short readable links), timestamp (ISO-8601, required), and optional title, image, linkedin, kind. 'kind' is one of hiring | research | award | talk | update and is guessed from the text when omitted. Add posts from tools/editor.html.",
     "news": [
         {
+            "text": "We are hiring a PhD student at KTH in Stockholm, in the LEAKGUARD project, which investigates how processor behaviour can compromise the security and privacy of cryptographic protocol implementations. The research addresses leakage of protocol state and communication history through hardware side channels that conventional network-level models overlook. You would develop formal models of attacker observations, extract protocol models from binaries and establish sound connections back to the code, and verify countermeasures under explicit attacker and hardware assumptions. The work builds on HolBA and its spin-offs Scam-V and CryptoBAP, with applications to secure messaging apps and other protocol implementations.\n\nA background in formal methods, logic, cryptographic protocols, computer architecture or systems security is welcome, and experience with programming, theorem proving, symbolic execution, binary analysis or side-channel analysis is a merit. No one is expected to cover all of these areas.\n\nApplication deadline: 29 January 2027. Reference number PA-2026-4174.\nRead more and apply here: https://www.kth.se/lediga-jobb/996608?l=en\nFeel free to reach out with questions: hnnemati@kth.se",
+            "image": "",
+            "timestamp": "2026-12-03T09:00:00Z",
+            "linkedin": "",
+            "title": "Open PhD position: leakage-aware cryptographic protocol verification",
+            "kind": "hiring"
+        },
+        {
             "text": "Two papers from the group appear in 2026. \"Forward Symbolic Execution for Trustworthy Automation of Binary Code Verification\" was presented at VMCAI 2026, and \"Automated Side-Channel Analysis of Cryptographic Protocol Implementations\" will appear at ACM CCS 2026.",
             "image": "",
             "timestamp": "2026-08-04T09:00:00Z",
             "linkedin": "",
             "title": "Papers at CCS 2026 and VMCAI 2026",
             "kind": "research"
+        },
+        {
+            "text": "We advertised a postdoc position in formal verification of protocols and secure compilation, funded by WASP. It focused on formal methods for security, covering verification of security and cryptographic protocols and secure compilation, with Coq, Isabelle/HOL, Tamarin, ProVerif and SMT solvers among the relevant tools. Applications closed on 31 January 2026.",
+            "image": "",
+            "timestamp": "2025-12-02T09:00:00Z",
+            "linkedin": "",
+            "title": "Closed: Postdoc in Formal Verification of Protocols and Secure Compilation",
+            "kind": "hiring"
+        },
+        {
+            "text": "We advertised two PhD positions on machine learning for automated code and proof generation. Applications have since closed.",
+            "image": "",
+            "timestamp": "2025-05-10T07:15:00Z",
+            "linkedin": "",
+            "title": "Closed: Two PhD positions in Machine Learning for Automated Code Generation",
+            "kind": "hiring"
+        },
+        {
+            "text": "We advertised a research engineer position in microarchitectural security, initially for six months with the possibility of a six-month extension. Applications have since closed.",
+            "image": "",
+            "timestamp": "2025-05-01T11:06:00Z",
+            "linkedin": "",
+            "title": "Closed: Research Engineer in Microarchitectural Security",
+            "kind": "hiring"
+        },
+        {
+            "text": "We advertised a postdoc position on building a framework to protect programs from hardware attacks, including the chance to supervise PhD students and research engineers. Experience in formal verification, microarchitectural security, program analysis or compiler design was relevant. Applications have since closed.",
+            "image": "",
+            "timestamp": "2025-02-09T16:06:00Z",
+            "linkedin": "",
+            "title": "Closed: Postdoc in Rigorous Protection of Programs from Hardware Attacks",
+            "kind": "hiring"
         }
     ]
 }
