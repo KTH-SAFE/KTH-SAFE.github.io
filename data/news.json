@@ -64,6 +64,14 @@
             "linkedin": "",
             "title": "Closed: Postdoc in Rigorous Protection of Programs from Hardware Attacks",
             "kind": "hiring"
+        },
+        {
+            "text": "Our paper \"Automated Template-free Synthesis of Instruction-Centric Leakage Contracts for Black-Box CPUs\" has been accepted at CSF 2027, the 40th IEEE Computer Security Foundations Symposium, in Tokyo. The paper is by Elvira Moreno, Tiziano Marinaro, Ryan Williams, Marco Patrignani, Roberto Guanciale, Hamed Nemati and Marco Guarnieri.\n\nIt presents malcos, a template-free tool that synthesises instruction-centric leakage contracts for black-box CPUs with minimal manual effort, evaluated on x86 and ARM CPUs.\n\nPreprint: https://arxiv.org/abs/2607.15118",
+            "image": "",
+            "timestamp": "2026-12-03T08:00:00Z",
+            "linkedin": "",
+            "title": "Paper accepted at CSF 2027",
+            "kind": "research"
         }
     ]
 }
