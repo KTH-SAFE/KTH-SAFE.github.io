@@ -1,5 +1,5 @@
 {
-    "_comment": "Tools and artefacts the group maintains. 'repo' is the name under github.com/KTH-SAFE (or a full URL for anything hosted elsewhere). 'visibility' controls what the public page shows: \"public\" (default) links the repository; \"soon\" shows the card with no repository link, for work announced before the code is out; \"hidden\" leaves it off the page entirely. Open index.html?preview=1 to see hidden entries. Run tools/check_repos.py to check these against GitHub.",
+    "_comment": "Tools and artefacts the group maintains. 'repo' is the name under github.com/KTH-SAFE (or a full URL for anything hosted elsewhere). 'visibility' controls what the public page shows: \"public\" (default) links the repository; \"soon\" shows the card with no repository link, for work announced before the code is out; \"released\" is for a tool that is out but whose code is not on GitHub, so the card links its 'homepage' instead of the repository; \"hidden\" leaves it off the page entirely. Open index.html?preview=1 to see hidden entries. Run tools/check_repos.py to check these against GitHub.",
     "projects": [
         {
             "name": "CryptoBAP",
@@ -16,15 +16,15 @@
         {
             "name": "Ectopass",
             "repo": "ectopass",
-            "tagline": "Formal methods for microarchitectural security, on top of LLVM",
-            "description": "An LLVM-based toolchain for reasoning about speculative execution and side-channel leakage in real programs, with a CLI, a web service and a VS Code extension around it.",
+            "tagline": "Spectre-V1 gadget detection for anything that compiles to LLVM IR",
+            "description": "Scans code for Spectre-V1 gadgets using control-flow analysis rather than symbolic execution, so it stays fast on large files. It works with any language that compiles to LLVM IR, including C, C++, Rust and Swift, and is built to run in CI.",
             "language": "C++",
             "tags": [
                 "microarchitectural security",
                 "LLVM"
             ],
-            "visibility": "soon",
-            "homepage": "https://www.ectopass.com"
+            "visibility": "released",
+            "homepage": "https://ectopass.com"
         },
         {
             "name": "HolBA",

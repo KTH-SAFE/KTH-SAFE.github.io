@@ -2,6 +2,14 @@
     "_comment": "Group news, newest first (the page sorts by timestamp, so order here does not matter). Fields: text (required, \\n for line breaks, URLs become short readable links), timestamp (ISO-8601, required), and optional title, image, linkedin, kind. 'kind' is one of hiring | research | award | talk | update and is guessed from the text when omitted. Add posts from tools/editor.html.",
     "news": [
         {
+            "text": "Ectopass is now available at https://ectopass.com. It scans code for Spectre-V1 gadgets, using control-flow analysis rather than symbolic execution so that it stays fast on large files, and it works with any language that compiles to LLVM IR.",
+            "image": "",
+            "timestamp": "2026-12-03T13:00:00Z",
+            "linkedin": "",
+            "title": "Ectopass is out",
+            "kind": "update"
+        },
+        {
             "text": "Our paper \"Automated Side-Channel Analysis of Cryptographic Protocol Implementations\" received a Distinguished Paper Award at ACM CCS 2026. The paper is by Faezeh Nasrabadi, Robert Künnemann and Hamed Nemati.\n\nIt presents a toolchain that extracts protocol-relevant models from real binaries and analyses them under explicit leakage contracts for constant-time and Spectre-PHT-style speculative observations. The case studies cover WhatsApp Desktop's session management and double ratchet, and the Basic Access Control protocol used in e-passports.\n\nThe full list of awards is at https://www.sigsac.org/ccs/CCS2026/program/awards.html",
             "image": "",
             "timestamp": "2026-12-03T12:00:00Z",
