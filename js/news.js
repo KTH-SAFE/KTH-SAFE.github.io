@@ -12,6 +12,9 @@
  * }
  *
  * To add a post use tools/editor.html, or copy an existing object in news.json.
+ *
+ * The container may carry data-limit="N" to show only the N newest posts
+ * (index.html does; news.html does not, so it renders the full archive).
  * LinkedIn icon path: Font Awesome Free 6 (CC BY 4.0, fontawesome.com/license/free).
  */
 (function () {
@@ -144,7 +147,10 @@
         full.innerHTML = '<p class="no-results">No news yet.</p>';
         return;
       }
-      renderFull(posts, full);
+      // The front page sets data-limit and links to news.html for the rest;
+      // news.html leaves it off and gets the whole timeline.
+      var limit = parseInt(full.getAttribute("data-limit"), 10);
+      renderFull(limit > 0 ? sorted(posts).slice(0, limit) : posts, full);
     }
 
     if (window.__INLINE_NEWS_LIST__) { go(window.__INLINE_NEWS_LIST__); return; }

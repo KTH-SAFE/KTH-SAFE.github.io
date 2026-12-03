@@ -27,7 +27,9 @@ import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "tools/editor.html"]
+PAGES = ["index.html", "news.html", "tools/editor.html"]
+# must match data-limit on index.html's #news-list
+NEWS_LIMIT = 5
 ROLES = {"pi", "postdoc", "engineer", "phd", "cosupervised"}
 
 results = []
@@ -390,6 +392,7 @@ def main():
         print("Data files")
         people = json.loads((ROOT / "data/people.json").read_text())["people"]
         projects = json.loads((ROOT / "data/projects.json").read_text())["projects"]
+        news = json.loads((ROOT / "data/news.json").read_text())["news"]
         bib = (ROOT / "biblio.bib").read_text()
         n_pubs = len(re.findall(r"^@", bib, re.M))
         check("people.json parses", True, f"{len(people)} people")
@@ -447,6 +450,18 @@ def main():
         check("index.html shows every publication",
               idx.count('class="pub"') == n_pubs,
               f"{idx.count(chr(34) + 'pub' + chr(34))} shown vs {n_pubs}")
+        CARD = '<article class="news-card">'
+        on_index, on_archive = idx.count(CARD), doms["news.html"].count(CARD)
+        newest = sorted(news, key=lambda x: x["timestamp"], reverse=True)[:NEWS_LIMIT]
+        check("index.html caps the news list",
+              on_index == min(NEWS_LIMIT, len(news)),
+              str(on_index) + " shown, cap " + str(NEWS_LIMIT) + ", " + str(len(news)) + " posts")
+        check("index.html keeps the newest posts",
+              all((p.get("title") or "") in idx for p in newest))
+        check("news.html shows the whole archive",
+              on_archive == len(news),
+              str(on_archive) + " shown vs " + str(len(news)) + " posts")
+        check("index.html links to the news archive", 'href="news.html"' in idx)
         check("the organisation logo is used", 'img/logo.png' in idx)
 
         print("\nEditor (GitHub API stubbed — no network, no commits)")
