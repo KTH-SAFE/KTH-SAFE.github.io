@@ -6,7 +6,7 @@
             "role": "pi",
             "title": "Assistant Professor · Group leader",
             "topic": "Systems security, formal methods, microarchitectural security",
-            "photo": "",
+            "photo": "img/people/hnnemati.jpg",
             "links": {
                 "web": "https://hnemati.github.io/",
                 "scholar": "https://scholar.google.com/citations?user=E9nMgpgAAAAJ",
@@ -19,7 +19,7 @@
             "role": "postdoc",
             "title": "Postdoctoral Researcher",
             "topic": "Hardware security, Hardware Trojans, PUF-based authentication, and transient microarchitectural attacks",
-            "photo": "",
+            "photo": "img/people/ahmadsh.jpg",
             "links": {
                 "web": "https://ahmad-shabani.github.io/",
                 "scholar": "https://scholar.google.ca/citations?user=iU2Rx7UAAAAJ",
@@ -32,7 +32,7 @@
             "role": "postdoc",
             "title": "Postdoctoral Researcher",
             "topic": "(EM and Power) Side channel analysis, Hardware security",
-            "photo": "",
+            "photo": "img/people/aknesil.jpg",
             "links": {
                 "web": "https://www.canaknesil.com",
                 "github": "https://github.com/canaknesil",
@@ -44,7 +44,7 @@
             "role": "postdoc",
             "title": "Postdoctoral Researcher",
             "topic": "Security protocol verification, Microarchitectural side channels",
-            "photo": "",
+            "photo": "img/people/lindnera.jpg",
             "links": {
                 "web": "https://www.kth.se/profile/lindnera?l=en",
                 "scholar": "https://scholar.google.ca/citations?user=pt4fNhEAAAAJ",
@@ -58,7 +58,7 @@
             "role": "engineer",
             "title": "Research Engineer",
             "topic": "Network and Systems Engineering",
-            "photo": "",
+            "photo": "img/people/huguesdv.jpg",
             "links": {
                 "web": "https://www.kth.se/profile/huguesdv?l=en",
                 "github": "https://github.com/hug-dev",
